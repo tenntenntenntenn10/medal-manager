@@ -211,99 +211,89 @@
     .t-val-right { text-align: right; }
     .t-val-small { font-size: 15px; font-weight: 700; }
 
-    /* ===== 店舗カード ===== */
+    /* ===== 店舗一覧 ===== */
     .store-card {
       background: white;
-      border-radius: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
       overflow: hidden;
     }
 
-    /* --- スロットセクション --- */
-    .card-main { padding: 16px 16px 12px; }
-
-    .card-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #555;
-      margin-bottom: 8px;
-      word-break: break-all;
-    }
-
-    /* 種別タグ（スロット / パチンコ） */
-    .card-type-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 5px;
-      display: inline-block;
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-    .slot-tag { background: #fff0f3; color: #e94560; }
-    .pac-tag  { background: #e8f0fe; color: #1565c0; }
-
-    .card-medal-row {
+    .row {
       display: flex;
-      align-items: baseline;
-      gap: 5px;
-      margin-bottom: 8px;
-    }
-    .card-medals {
-      font-size: 48px;
-      font-weight: 800;
-      color: #e94560;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -1px;
-    }
-    .card-medals.pac-color { color: #1565c0; }
-    .card-medals-unit {
-      font-size: 18px;
-      font-weight: 600;
-      color: #ddd;
-    }
-
-    .card-cashout {
-      display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-radius: 8px;
-      padding: 5px 10px;
+      gap: 10px;
+      padding: 14px 14px 14px 16px;
+      min-height: 66px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .row:active { background: #f7f7f7; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a2e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-visit {
+      margin-top: 3px;
       font-size: 13px;
-      font-weight: 600;
-      color: #92400e;
-    }
-    .card-cashout.pac-cashout {
-      background: #eff5ff;
-      border-color: #bbd3f5;
-      color: #1a4b8c;
-    }
-
-    /* 最終利用日（重要情報なので赤字） */
-    .card-visit {
-      margin-top: 10px;
-      font-size: 14px;
       font-weight: 700;
       color: #d32f2f;
     }
-    .card-visit.none { color: #bbb; font-weight: 500; }
-    .card-visit-key { font-size: 11px; margin-right: 6px; opacity: 0.8; }
+    .row-visit.none { color: #bbb; font-weight: 500; }
+    .row-count { flex-shrink: 0; text-align: right; }
+    .row-medals {
+      font-size: 17px;
+      font-weight: 800;
+      color: #e94560;
+      font-variant-numeric: tabular-nums;
+    }
+    .row-medals small { font-size: 11px; font-weight: 600; color: #bbb; margin-left: 2px; }
+    .row-pac { margin-top: 2px; font-size: 12px; font-weight: 600; color: #1565c0; }
+    .row-chev { flex-shrink: 0; font-size: 11px; color: #ccc; transition: transform 0.2s; }
+    .row-chev.open { transform: rotate(180deg); }
 
-    /* --- パチンコセクション（折りたたみ） --- */
+    .row-body {
+      padding: 12px 14px 14px;
+      background: #fafafa;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .mini-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.8fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mini-btn {
+      min-height: 44px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      background: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mini-btn:active { background: #f0f0f0; }
+    .mini-btn.plus  { color: #2e7d32; }
+    .mini-btn.minus { color: #c62828; }
+    .mini-btn.setv  { color: #1565c0; }
+
     .pac-toggle {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 10px 16px;
-      min-height: 50px;
-      background: #f5f8ff;
-      border: none;
-      border-top: 1px solid #e5eaf5;
+      padding: 8px 12px;
+      min-height: 44px;
+      margin-bottom: 10px;
+      background: #f2f6ff;
+      border: 1px solid #e3eafa;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
       color: #1565c0;
@@ -312,118 +302,29 @@
     .pac-toggle:active { background: #e0e8ff; }
     .pac-summary { margin-left: 8px; font-size: 13px; font-weight: 600; color: #5b7fc0; }
     .pac-toggle-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       background: #e0e8ff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1;
     }
-    .card-pac-main {
-      padding: 4px 16px 12px;
-      background: #f5f8ff;
-    }
-
-    /* --- アクションボタン（共通） --- */
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      border-top: 1px solid #f0f0f0;
-    }
-    .card-actions.pac-actions {
-      background: #f5f8ff;
-      border-top: 1px solid #e5eaf5;
-    }
-
-    .act-btn {
-      padding: 13px 6px;
-      border: none;
-      border-right: 1px solid #f0f0f0;
-      background: white;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      min-height: 64px;
-      justify-content: center;
-    }
-    .pac-actions .act-btn {
-      background: #f5f8ff;
-      border-right-color: #e5eaf5;
-    }
-    .act-btn:last-child { border-right: none; }
-    .act-btn:active { background: #f0f0f0; }
-    .pac-actions .act-btn:active { background: #e0e8ff; }
-    .act-icon  { font-size: 20px; line-height: 1; }
-    .act-label { font-size: 11px; }
-
-    /* スロットボタン */
-    .act-btn.plus  { color: #2e7d32; }
-    .act-btn.minus { color: #c62828; }
-    .act-btn.setv  { color: #1565c0; }
-    /* パチンコボタン */
-    .act-btn.pac-plus  { color: #1565c0; }
-    .act-btn.pac-minus { color: #6a1b9a; }
-    .act-btn.pac-setv  { color: #00695c; }
-
-    /* ===== 簡易情報 ===== */
-    .card-brief {
-      padding: 0 16px 12px;
-      font-size: 13px;
-      color: #888;
-      line-height: 1.75;
-    }
-    .card-brief .brief-key {
-      font-size: 10px;
-      font-weight: 700;
-      color: #ccc;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-right: 4px;
-    }
-
-    /* ===== 詳細トグル ===== */
-    .card-toggle-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      padding: 12px;
-      background: #fafafa;
-      border-top: 1px solid #f0f0f0;
-      font-size: 13px;
-      color: #aaa;
-      font-weight: 500;
-      user-select: none;
-    }
-    .card-toggle-row:active { background: #efefef; }
-    .toggle-chevron { display: inline-block; transition: transform 0.2s; }
-    .toggle-chevron.open { transform: rotate(180deg); }
-
-    /* ===== 詳細エリア ===== */
-    .card-detail {
-      display: none;
-      padding: 16px;
-      background: #f9f9f9;
-      border-top: 1px solid #efefef;
-    }
-    .card-detail.open { display: block; }
+    .pac-body { margin: -4px 0 10px; padding-left: 8px; border-left: 3px solid #e0e8ff; }
 
     .detail-rows {
-      font-size: 14px;
+      font-size: 13px;
       color: #555;
-      line-height: 2.1;
-      margin-bottom: 14px;
+      line-height: 1.9;
+      margin-bottom: 12px;
+      word-break: break-all;
     }
     .detail-rows .dk {
       font-size: 10px;
       font-weight: 700;
       color: #bbb;
-      text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-right: 6px;
     }
@@ -431,12 +332,12 @@
     .sub-btns { display: flex; gap: 8px; }
     .sub-btn {
       flex: 1;
-      padding: 13px 8px;
+      padding: 12px 8px;
       border: none;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
-      min-height: 48px;
+      min-height: 44px;
     }
     .sub-btn:active { opacity: 0.75; }
     .sub-btn-edit   { background: #ede7f6; color: #4527a0; }
@@ -1059,7 +960,8 @@
     const diff = Math.round((today - date) / 86400000);
     const rel  = diff === 0 ? '今日' : diff > 0 ? `${diff}日前` : `${-diff}日後`;
     const wd   = '日月火水木金土'[date.getDay()];
-    return `${y}/${pad(m)}/${pad(d)}(${wd})・${rel}`;
+    const ymd  = y === today.getFullYear() ? `${m}/${d}` : `${y}/${m}/${d}`;
+    return `${ymd}(${wd})・${rel}`;
   }
 
   // 最終利用日が古い（未設定含む）店ほど上。未設定の旧データは最終更新日で代用
@@ -1241,140 +1143,82 @@
     const sorted = [...stores].sort((a, b) => visitSortKey(a).localeCompare(visitSortKey(b)));
 
     el.innerHTML = sorted.map(s => {
-      // スロット換金
+      const isOpen  = openDetails.has(s.id);
+      const pacOpen = openPachinko.has(s.id);
+      const pacTama = s.pachinkoTama || 0;
+
+      const visitHtml = s.lastVisit
+        ? `<div class="row-visit">${fmtVisit(s.lastVisit)}</div>`
+        : `<div class="row-visit none">最終利用日 未設定</div>`;
+
+      const row = `
+          <div class="row" onclick="toggleDetail('${s.id}')">
+            <div class="row-main">
+              <div class="row-name">${esc(s.name)}</div>
+              ${visitHtml}
+            </div>
+            <div class="row-count">
+              <div class="row-medals">${fmt(s.medals || 0)}<small>枚</small></div>
+              ${pacTama ? `<div class="row-pac">🎳 ${fmt(pacTama)}玉</div>` : ''}
+            </div>
+            <span class="row-chev ${isOpen ? 'open' : ''}">▼</span>
+          </div>`;
+
+      if (!isOpen) return `<div class="store-card" id="card-${s.id}">${row}</div>`;
+
       const slotCash = calcCash(s.medals, s.exchangeRate);
-      const slotCashHtml = slotCash !== null
-        ? `<div class="card-cashout">💴 換金目安 約${fmt(slotCash)}円</div>`
-        : '';
+      const pacCash  = calcCash(s.pachinkoTama, s.pachinkoExRate);
 
-      // パチンコ換金
-      const pachinkoCash = calcCash(s.pachinkoTama, s.pachinkoExRate);
-      const pachinkoCashHtml = pachinkoCash !== null
-        ? `<div class="card-cashout pac-cashout">💴 換金目安 約${fmt(pachinkoCash)}円</div>`
-        : '';
-
-      // 簡易情報
-      const briefLines = [];
-      if (s.lastUsage) briefLines.push(`<span class="brief-key">最終利用</span>${esc(s.lastUsage)}`);
-      if (s.memo) {
-        const short = s.memo.length > 28 ? s.memo.slice(0, 28) + '…' : s.memo;
-        briefLines.push(`📝 ${esc(short)}`);
-      }
-      const briefHtml = briefLines.length
-        ? `<div class="card-brief">${briefLines.join('<br>')}</div>`
-        : `<div style="height:4px"></div>`;
-
-      // 詳細行
       const dRows = [];
+      if (slotCash !== null)  dRows.push(`<span class="dk">🎰 換金目安</span>約${fmt(slotCash)}円`);
       if (s.lendRate)         dRows.push(`<span class="dk">🎰 貸出</span>1,000円 → ${esc(s.lendRate)}枚`);
       if (s.exchangeRate)     dRows.push(`<span class="dk">🎰 交換</span>1,000円に ${s.exchangeRate}枚`);
       if (s.replayLimit)      dRows.push(`<span class="dk">🎰 再プレイ</span>${esc(s.replayLimit)}`);
-      if (s.pachinkoLendRate) dRows.push(`<span class="dk">🎳 貸出</span>1,000円 → ${esc(s.pachinkoLendRate)}玉`);
-      if (s.pachinkoExRate)   dRows.push(`<span class="dk">🎳 交換</span>1,000円に ${s.pachinkoExRate}玉`);
-      if (s.pachinkoReplay)   dRows.push(`<span class="dk">🎳 再プレイ</span>${esc(s.pachinkoReplay)}`);
+      if (s.lastUsage)        dRows.push(`<span class="dk">最終利用メモ</span>${esc(s.lastUsage)}`);
       if (s.lastUpdated)      dRows.push(`<span class="dk">最終更新</span>${esc(s.lastUpdated)}`);
-      if (s.memo && s.memo.length > 28) dRows.push(`<span class="dk">メモ全文</span>${esc(s.memo)}`);
+      if (s.memo)             dRows.push(`<span class="dk">メモ</span>${esc(s.memo)}`);
 
-      const detailContent = dRows.length
-        ? `<div class="detail-rows">${dRows.map(r => `<div>${r}</div>`).join('')}</div>`
-        : `<div style="font-size:13px;color:#ccc;margin-bottom:14px">（詳細情報なし）</div>`;
+      const pacRows = [];
+      if (pacCash !== null)   pacRows.push(`<span class="dk">換金目安</span>約${fmt(pacCash)}円`);
+      if (s.pachinkoLendRate) pacRows.push(`<span class="dk">貸出</span>1,000円 → ${esc(s.pachinkoLendRate)}玉`);
+      if (s.pachinkoExRate)   pacRows.push(`<span class="dk">交換</span>1,000円に ${s.pachinkoExRate}玉`);
+      if (s.pachinkoReplay)   pacRows.push(`<span class="dk">再プレイ</span>${esc(s.pachinkoReplay)}`);
 
-      const isOpen  = openDetails.has(s.id);
-      const pacOpen = openPachinko.has(s.id);
-
-      const visitHtml = s.lastVisit
-        ? `<div class="card-visit"><span class="card-visit-key">最終利用日</span>${fmtVisit(s.lastVisit)}</div>`
-        : `<div class="card-visit none"><span class="card-visit-key">最終利用日</span>未設定</div>`;
-
-      const pacBody = pacOpen ? `
-          <div class="card-pac-main">
-            <div class="card-medal-row">
-              <span class="card-medals pac-color">${fmt(s.pachinkoTama || 0)}</span>
-              <span class="card-medals-unit">玉</span>
-            </div>
-            ${pachinkoCashHtml}
-          </div>
-
-          <div class="card-actions pac-actions">
-            <button class="act-btn pac-plus"  onclick="openMedalModal('${s.id}','add','pachinko')">
-              <span class="act-icon">＋</span>
-              <span class="act-label">増やす</span>
-            </button>
-            <button class="act-btn pac-minus" onclick="openMedalModal('${s.id}','sub','pachinko')">
-              <span class="act-icon">－</span>
-              <span class="act-label">減らす</span>
-            </button>
-            <button class="act-btn pac-setv"  onclick="openMedalModal('${s.id}','set','pachinko')">
-              <span class="act-icon">✏️</span>
-              <span class="act-label">直接修正</span>
-            </button>
-          </div>` : '';
+      const actions = (type) => `
+            <div class="mini-actions">
+              <button class="mini-btn plus"  onclick="openMedalModal('${s.id}','add','${type}')">＋ 増やす</button>
+              <button class="mini-btn minus" onclick="openMedalModal('${s.id}','sub','${type}')">－ 減らす</button>
+              <button class="mini-btn setv"  onclick="openMedalModal('${s.id}','set','${type}')">修正</button>
+            </div>`;
 
       return `
-        <div class="store-card" id="card-${s.id}">
+        <div class="store-card open" id="card-${s.id}">
+          ${row}
+          <div class="row-body">
+            ${actions('slot')}
 
-          <!-- スロットセクション -->
-          <div class="card-main">
-            <div class="card-name">${esc(s.name)}</div>
-            <div class="card-type-tag slot-tag">🎰 スロット</div>
-            <div class="card-medal-row">
-              <span class="card-medals">${fmt(s.medals || 0)}</span>
-              <span class="card-medals-unit">枚</span>
-            </div>
-            ${slotCashHtml}
-            ${visitHtml}
-          </div>
-
-          <div class="card-actions">
-            <button class="act-btn plus"  onclick="openMedalModal('${s.id}','add','slot')">
-              <span class="act-icon">＋</span>
-              <span class="act-label">増やす</span>
+            <button class="pac-toggle" onclick="togglePachinko('${s.id}')">
+              <span>🎳 パチンコ<span class="pac-summary">${fmt(pacTama)}玉</span></span>
+              <span class="pac-toggle-icon">${pacOpen ? '−' : '＋'}</span>
             </button>
-            <button class="act-btn minus" onclick="openMedalModal('${s.id}','sub','slot')">
-              <span class="act-icon">－</span>
-              <span class="act-label">減らす</span>
-            </button>
-            <button class="act-btn setv"  onclick="openMedalModal('${s.id}','set','slot')">
-              <span class="act-icon">✏️</span>
-              <span class="act-label">直接修正</span>
-            </button>
-          </div>
+            ${pacOpen ? `<div class="pac-body">${actions('pachinko')}${
+              pacRows.length ? `<div class="detail-rows">${pacRows.map(r => `<div>${r}</div>`).join('')}</div>` : ''
+            }</div>` : ''}
 
-          <!-- パチンコセクション（折りたたみ） -->
-          <button class="pac-toggle" onclick="togglePachinko('${s.id}')">
-            <span>🎳 パチンコ<span class="pac-summary">${fmt(s.pachinkoTama || 0)}玉</span></span>
-            <span class="pac-toggle-icon">${pacOpen ? '−' : '＋'}</span>
-          </button>
-          ${pacBody}
+            ${dRows.length ? `<div class="detail-rows">${dRows.map(r => `<div>${r}</div>`).join('')}</div>` : ''}
 
-          ${briefHtml}
-
-          <div class="card-toggle-row" onclick="toggleDetail('${s.id}')">
-            <span id="tl-${s.id}">${isOpen ? '詳細を閉じる' : '詳細・編集'}</span>
-            <span class="toggle-chevron ${isOpen ? 'open' : ''}" id="tc-${s.id}">▼</span>
-          </div>
-
-          <div class="card-detail ${isOpen ? 'open' : ''}" id="cd-${s.id}">
-            ${detailContent}
             <div class="sub-btns">
               <button class="sub-btn sub-btn-edit"   onclick="openStoreModal('${s.id}')">店舗情報を編集</button>
               <button class="sub-btn sub-btn-delete" onclick="deleteStore('${s.id}')">削除</button>
             </div>
           </div>
-
         </div>`;
     }).join('');
   }
 
-  // ===== Detail toggle =====
   function toggleDetail(id) {
     openDetails.has(id) ? openDetails.delete(id) : openDetails.add(id);
-    const isOpen = openDetails.has(id);
-    document.getElementById('cd-' + id)?.classList.toggle('open', isOpen);
-    const chevron = document.getElementById('tc-' + id);
-    if (chevron) chevron.classList.toggle('open', isOpen);
-    const label = document.getElementById('tl-' + id);
-    if (label) label.textContent = isOpen ? '詳細を閉じる' : '詳細・編集';
+    render();
   }
 
   function togglePachinko(id) {
