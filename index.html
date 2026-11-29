@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="貯メダル">
-  <meta name="theme-color" content="#1a1a2e">
+  <meta name="theme-color" content="#0b0b12">
   <link rel="manifest" href="manifest.json">
 
   <style>
@@ -549,6 +549,66 @@
       color: #1565c0;
     }
     .backup-btn.restore:active { background: #d5e5fc; }
+    /* ===== ダークテーマ（上の配色を上書き） ===== */
+    body { background: #0b0b12; color: #eee; }
+    header { background: #0b0b12; box-shadow: 0 1px 0 #22222e; }
+    .total-bar { background: #161622; border: 1px solid #24243a; }
+
+    .store-card { background: #161622; box-shadow: none; border: 1px solid #22222e; }
+    .row:active { background: #1f1f2e; }
+    .row-name { color: #fff; }
+    .row-visit { color: #ff5c5c; }
+    .row-visit.none { color: #666; }
+    .row-medals { color: #ff6b81; }
+    .row-medals small { color: #777; }
+    .row-pac { color: #7ab8f5; }
+    .row-chev { color: #555; }
+    .row-body { background: #11111a; border-top-color: #22222e; }
+
+    .mini-btn { background: #1f1f2e; border-color: #2c2c40; }
+    .mini-btn:active { background: #2a2a3e; }
+    .mini-btn.plus  { color: #66d17a; }
+    .mini-btn.minus { color: #ff6b6b; }
+    .mini-btn.setv  { color: #7ab8f5; }
+
+    .pac-toggle { background: #18203a; border-color: #243055; color: #8cc2ff; }
+    .pac-toggle:active { background: #20294a; }
+    .pac-summary { color: #7aa0dd; }
+    .pac-toggle-icon { background: #243055; }
+    .pac-body { border-left-color: #243055; }
+
+    .detail-rows { color: #ccc; }
+    .detail-rows .dk { color: #777; }
+    .sub-btn-edit   { background: #26203d; color: #b9a6ff; }
+    .sub-btn-delete { background: #3a1a22; color: #ff8a9a; }
+
+    .empty, .empty .sub { color: #555; }
+
+    .backup-section { background: #161622; box-shadow: none; border: 1px solid #22222e; }
+    .backup-warning { color: #888; }
+    .backup-btn { background: #26203d; color: #b9a6ff; }
+    .backup-btn:active { background: #302850; }
+    .backup-btn.restore { background: #18203a; color: #8cc2ff; }
+    .backup-btn.restore:active { background: #20294a; }
+
+    .overlay { background: rgba(0,0,0,0.7); }
+    .modal { background: #161622; color: #eee; }
+    .modal-drag { background: #333; }
+    .modal-title { color: #fff; }
+    .form-group label { color: #888; }
+    .form-group input,
+    .form-group textarea { background: #0f0f18; border-color: #2a2a3c; color: #fff; color-scheme: dark; }
+    .form-group input:focus,
+    .form-group textarea:focus { background: #13131e; border-color: #e94560; }
+    .form-hint { color: #666; }
+    .form-section-sep::before,
+    .form-section-sep::after { background: #2a2a3c; }
+    .form-section-label { color: #888; }
+    .mc-box { background: #2a1620; }
+    .mc-box.pac-box { background: #18203a; }
+    .mbtn-cancel { background: #26263a; color: #aaa; }
+    .mbtn-cancel:active { background: #303048; }
+    .date-today-btn { background: #3a1a22; color: #ff8a9a; }
   </style>
 </head>
 <body>
