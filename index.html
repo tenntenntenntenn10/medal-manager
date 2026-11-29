@@ -283,11 +283,48 @@
       color: #1a4b8c;
     }
 
-    /* --- パチンコセクション --- */
-    .card-pac-main {
-      padding: 14px 16px 12px;
+    /* 最終利用日（重要情報なので赤字） */
+    .card-visit {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d32f2f;
+    }
+    .card-visit.none { color: #bbb; font-weight: 500; }
+    .card-visit-key { font-size: 11px; margin-right: 6px; opacity: 0.8; }
+
+    /* --- パチンコセクション（折りたたみ） --- */
+    .pac-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 16px;
+      min-height: 50px;
       background: #f5f8ff;
+      border: none;
       border-top: 1px solid #e5eaf5;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1565c0;
+      text-align: left;
+    }
+    .pac-toggle:active { background: #e0e8ff; }
+    .pac-summary { margin-left: 8px; font-size: 13px; font-weight: 600; color: #5b7fc0; }
+    .pac-toggle-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #e0e8ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .card-pac-main {
+      padding: 4px 16px 12px;
+      background: #f5f8ff;
     }
 
     /* --- アクションボタン（共通） --- */
@@ -478,6 +515,22 @@
       background: white;
     }
     .form-group textarea { resize: none; height: 88px; }
+    .form-group input[type="date"] { min-height: 52px; text-align: left; }
+
+    .date-row { display: flex; gap: 8px; }
+    .date-row input { flex: 1; }
+    .date-today-btn {
+      flex: 0 0 auto;
+      padding: 0 16px;
+      border: none;
+      border-radius: 12px;
+      background: #fdecea;
+      color: #d32f2f;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 52px;
+    }
+    .date-today-btn:active { background: #f8d4d0; }
 
     .form-hint { font-size: 12px; color: #ccc; margin-top: 5px; }
 
@@ -770,6 +823,15 @@
       </div>
 
       <div class="form-group">
+        <label>最終利用日</label>
+        <div class="date-row">
+          <input type="date" id="sf-visit">
+          <button type="button" class="date-today-btn"
+                  onclick="document.getElementById('sf-visit').value = todayISO()">今日</button>
+        </div>
+        <div class="form-hint">行っていない店ほど一覧の上に表示されます</div>
+      </div>
+      <div class="form-group">
         <label>メモ</label>
         <textarea id="sf-memo" placeholder="例：ジャグラー強め / 青い会員カード"></textarea>
       </div>
@@ -801,6 +863,14 @@
         <label id="mf-amount-label">枚数</label>
         <input type="number" id="mf-amount" placeholder="例：500" min="0"
                inputmode="numeric" pattern="[0-9]*">
+      </div>
+      <div class="form-group">
+        <label>最終利用日</label>
+        <div class="date-row">
+          <input type="date" id="mf-visit">
+          <button type="button" class="date-today-btn"
+                  onclick="document.getElementById('mf-visit').value = todayISO()">今日</button>
+        </div>
       </div>
       <div class="form-group">
         <label>最終利用メモ（任意）</label>
@@ -956,6 +1026,7 @@
   let medalType    = 'slot'; // 'slot' | 'pachinko'
   let _scrollY     = 0;
   const openDetails = new Set();
+  const openPachinko = new Set();
 
   // ===== Storage =====
   const STORAGE_KEY = 'medal_stores_v1';
@@ -974,9 +1045,26 @@
   }
 
   // ===== バックアップ書き出し =====
-  function dateStrForFile() {
+  function todayISO() {
     const d = new Date();
     return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  }
+
+  function fmtVisit(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return esc(iso);
+    const [y, m, d] = iso.split('-').map(Number);
+    const date  = new Date(y, m - 1, d);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diff = Math.round((today - date) / 86400000);
+    const rel  = diff === 0 ? '今日' : diff > 0 ? `${diff}日前` : `${-diff}日後`;
+    const wd   = '日月火水木金土'[date.getDay()];
+    return `${y}/${pad(m)}/${pad(d)}(${wd})・${rel}`;
+  }
+
+  // 最終利用日が古い（未設定含む）店ほど上。未設定の旧データは最終更新日で代用
+  function visitSortKey(s) {
+    return s.lastVisit || (s.lastUpdated ? s.lastUpdated.replace(/\//g, '-') : '');
   }
 
   function exportBackup() {
@@ -993,7 +1081,7 @@
 
       const a = document.createElement('a');
       a.href     = url;
-      a.download = `medal-backup-${dateStrForFile()}.json`;
+      a.download = `medal-backup-${todayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1150,7 +1238,9 @@
       return;
     }
 
-    el.innerHTML = stores.map(s => {
+    const sorted = [...stores].sort((a, b) => visitSortKey(a).localeCompare(visitSortKey(b)));
+
+    el.innerHTML = sorted.map(s => {
       // スロット換金
       const slotCash = calcCash(s.medals, s.exchangeRate);
       const slotCashHtml = slotCash !== null
@@ -1189,40 +1279,15 @@
         ? `<div class="detail-rows">${dRows.map(r => `<div>${r}</div>`).join('')}</div>`
         : `<div style="font-size:13px;color:#ccc;margin-bottom:14px">（詳細情報なし）</div>`;
 
-      const isOpen = openDetails.has(s.id);
+      const isOpen  = openDetails.has(s.id);
+      const pacOpen = openPachinko.has(s.id);
 
-      return `
-        <div class="store-card" id="card-${s.id}">
+      const visitHtml = s.lastVisit
+        ? `<div class="card-visit"><span class="card-visit-key">最終利用日</span>${fmtVisit(s.lastVisit)}</div>`
+        : `<div class="card-visit none"><span class="card-visit-key">最終利用日</span>未設定</div>`;
 
-          <!-- スロットセクション -->
-          <div class="card-main">
-            <div class="card-name">${esc(s.name)}</div>
-            <div class="card-type-tag slot-tag">🎰 スロット</div>
-            <div class="card-medal-row">
-              <span class="card-medals">${fmt(s.medals || 0)}</span>
-              <span class="card-medals-unit">枚</span>
-            </div>
-            ${slotCashHtml}
-          </div>
-
-          <div class="card-actions">
-            <button class="act-btn plus"  onclick="openMedalModal('${s.id}','add','slot')">
-              <span class="act-icon">＋</span>
-              <span class="act-label">増やす</span>
-            </button>
-            <button class="act-btn minus" onclick="openMedalModal('${s.id}','sub','slot')">
-              <span class="act-icon">－</span>
-              <span class="act-label">減らす</span>
-            </button>
-            <button class="act-btn setv"  onclick="openMedalModal('${s.id}','set','slot')">
-              <span class="act-icon">✏️</span>
-              <span class="act-label">直接修正</span>
-            </button>
-          </div>
-
-          <!-- パチンコセクション -->
+      const pacBody = pacOpen ? `
           <div class="card-pac-main">
-            <div class="card-type-tag pac-tag">🎳 パチンコ</div>
             <div class="card-medal-row">
               <span class="card-medals pac-color">${fmt(s.pachinkoTama || 0)}</span>
               <span class="card-medals-unit">玉</span>
@@ -1243,7 +1308,44 @@
               <span class="act-icon">✏️</span>
               <span class="act-label">直接修正</span>
             </button>
+          </div>` : '';
+
+      return `
+        <div class="store-card" id="card-${s.id}">
+
+          <!-- スロットセクション -->
+          <div class="card-main">
+            <div class="card-name">${esc(s.name)}</div>
+            <div class="card-type-tag slot-tag">🎰 スロット</div>
+            <div class="card-medal-row">
+              <span class="card-medals">${fmt(s.medals || 0)}</span>
+              <span class="card-medals-unit">枚</span>
+            </div>
+            ${slotCashHtml}
+            ${visitHtml}
           </div>
+
+          <div class="card-actions">
+            <button class="act-btn plus"  onclick="openMedalModal('${s.id}','add','slot')">
+              <span class="act-icon">＋</span>
+              <span class="act-label">増やす</span>
+            </button>
+            <button class="act-btn minus" onclick="openMedalModal('${s.id}','sub','slot')">
+              <span class="act-icon">－</span>
+              <span class="act-label">減らす</span>
+            </button>
+            <button class="act-btn setv"  onclick="openMedalModal('${s.id}','set','slot')">
+              <span class="act-icon">✏️</span>
+              <span class="act-label">直接修正</span>
+            </button>
+          </div>
+
+          <!-- パチンコセクション（折りたたみ） -->
+          <button class="pac-toggle" onclick="togglePachinko('${s.id}')">
+            <span>🎳 パチンコ<span class="pac-summary">${fmt(s.pachinkoTama || 0)}玉</span></span>
+            <span class="pac-toggle-icon">${pacOpen ? '−' : '＋'}</span>
+          </button>
+          ${pacBody}
 
           ${briefHtml}
 
@@ -1273,6 +1375,11 @@
     if (chevron) chevron.classList.toggle('open', isOpen);
     const label = document.getElementById('tl-' + id);
     if (label) label.textContent = isOpen ? '詳細を閉じる' : '詳細・編集';
+  }
+
+  function togglePachinko(id) {
+    openPachinko.has(id) ? openPachinko.delete(id) : openPachinko.add(id);
+    render();
   }
 
   // ===== Modal =====
@@ -1323,7 +1430,8 @@
     document.getElementById('sf-pachinko-replay').value   = store?.pachinkoReplay ?? '';
 
     // 共通
-    document.getElementById('sf-memo').value = store?.memo ?? '';
+    document.getElementById('sf-visit').value = store?.lastVisit ?? '';
+    document.getElementById('sf-memo').value  = store?.memo ?? '';
 
     openModal('store-modal');
   }
@@ -1345,7 +1453,8 @@
     const pachinkoReplay   = document.getElementById('sf-pachinko-replay').value.trim();
 
     // 共通
-    const memo = document.getElementById('sf-memo').value.trim();
+    const lastVisit = document.getElementById('sf-visit').value;
+    const memo      = document.getElementById('sf-memo').value.trim();
 
     if (editingId) {
       const s = stores.find(s => s.id === editingId);
@@ -1354,6 +1463,7 @@
         s.exchangeRate = exchangeRate; s.replayLimit = replayLimit;
         s.pachinkoTama = pachinkoTama; s.pachinkoLendRate = pachinkoLendRate;
         s.pachinkoExRate = pachinkoExRate; s.pachinkoReplay = pachinkoReplay;
+        s.lastVisit = lastVisit;
         s.memo = memo; s.lastUpdated = todayStr();
       }
     } else {
@@ -1361,7 +1471,7 @@
         id: uid(), name,
         medals, lendRate, exchangeRate, replayLimit,
         pachinkoTama, pachinkoLendRate, pachinkoExRate, pachinkoReplay,
-        memo,
+        lastVisit, memo,
         lastUpdated: (medals > 0 || pachinkoTama > 0) ? todayStr() : '',
         lastUsage: ''
       });
@@ -1413,6 +1523,9 @@
 
     document.getElementById('mf-amount').value = mode === 'set' ? count : '';
     document.getElementById('mf-memo').value   = '';
+    // 増減＝来店とみなして今日を初期値に。直接修正は訂正なので既存値のまま
+    document.getElementById('mf-visit').value  =
+      mode === 'set' ? (s.lastVisit ?? '') : todayISO();
 
     openModal('medal-modal');
     setTimeout(() => document.getElementById('mf-amount').focus(), 200);
@@ -1436,6 +1549,8 @@
     else                          s[field] = Math.round(amount);
 
     s.lastUpdated = todayStr();
+    const visit = document.getElementById('mf-visit').value;
+    if (visit) s.lastVisit = visit;
     if (memo) s.lastUsage = memo;
 
     persist();
